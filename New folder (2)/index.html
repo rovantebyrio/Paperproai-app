@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PaperPro AI – Document Suite</title>
+  
+  <!-- PWA & Mobile Experience Tags -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PaperPro AI" />
+  <meta name="theme-color" content="#d4af37" />
+
+  <!-- App Icons -->
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="152x152" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="167x167" href="icons/icon-192.png" />
+
+  <!-- (Placeholder) iOS Splash Screens -->
+  <!-- In a real project, generate these using a tool for all required sizes -->
+  <link rel="apple-touch-startup-image" href="icons/icon-512.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="icons/icon-512.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)">
+  
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+
+</head>
+<body>
+
+  <!-- Launch Animation -->
+  <div id="launch-screen">
+    <div class="logo-circle">P</div>
+    <h1>PaperPro AI</h1>
+  </div>
+
+  <div class="app-container">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="logo-circle">P</div>
+        <h1>PaperPro AI</h1>
+      </div>
+      <p class="tagline">Scan • Edit • Automate</p>
+    </header>
+
+    <nav class="tab-navigation">
+      <button class="tab-button active" data-tab="scan-import">📷 Scan & Import</button>
+      <button class="tab-button" data-tab="pdf-tools">📄 PDF Tools</button>
+      <button class="tab-button" data-tab="ai-documents">🤖 AI Documents</button>
+      <button class="tab-button" data-tab="ocr">🔎 OCR</button>
+    </nav>
+
+    <main class="main-content">
+      <!-- Scan & Import Tab -->
+      <section class="tab-content active" id="scan-import">
+        <h2>Scan & Import to PDF</h2>
+        <p>Upload one or more images to combine into a single PDF document.</p>
+        <div class="card">
+          <label for="imageUploadScan" class="file-input-label">Select Images</label>
+          <input type="file" id="imageUploadScan" accept="image/*" multiple hidden>
+          <div id="scanImagePreviewGrid" class="image-preview-grid"></div>
+          <div class="tool-group">
+            <select id="filterSelect">
+              <option value="original">Original</option>
+              <option value="grayscale">Grayscale</option>
+            </select>
+            <button id="applyFilterButton">Apply Filter</button>
+          </div>
+          <div class="tool-group">
+            <select id="pageSizeSelect">
+              <option value="a4">A4</option>
+              <option value="letter" selected>Letter</option>
+              <option value="legal">Legal</option>
+              <option value="a3">A3</option>
+              <option value="tabloid">Tabloid</option>
+            </select>
+            <button id="convertToPdfButton" class="primary-action">Convert to PDF</button>
+          </div>
+          <div id="scanStatusMessage" class="status-message"></div>
+        </div>
+      </section>
+
+      <!-- PDF Tools Tab -->
+      <section class="tab-content" id="pdf-tools">
+        <h2>PDF Tools</h2>
+        <p>Perform quick edits on your PDF files.</p>
+        <div class="card">
+          <label for="pdfUploadTool" class="file-input-label">Upload PDF</label>
+          <input type="file" id="pdfUploadTool" accept="application/pdf" hidden>
+          <div id="pdfToolPreview" class="pdf-preview"></div>
+          <div class="tool-group">
+            <input type="text" id="watermarkText" placeholder="Enter watermark text..." value="Processed by PaperPro AI">
+            <button id="applyWatermarkButton">Add Watermark</button>
+          </div>
+          <div class="tool-group">
+            <button id="rotatePdfButton">Rotate 90°</button>
+            <button id="exportEditedPdfButton" class="primary-action">Export PDF</button>
+          </div>
+          <div id="pdfToolStatusMessage" class="status-message"></div>
+        </div>
+      </section>
+
+      <!-- AI Documents Tab -->
+      <section class="tab-content" id="ai-documents">
+        <h2>AI Document Generation</h2>
+        <p>Draft documents using a simulated AI assistant.</p>
+        <div class="card">
+          <textarea id="aiPrompt" placeholder="e.g., Write a formal complaint letter about a faulty product..."></textarea>
+          <button id="generateAiDocButton" class="primary-action">Generate Document</button>
+          <textarea id="aiGeneratedText" readonly></textarea>
+          <div class="tool-group">
+            <button id="downloadTxtButton">Download .txt</button>
+            <button id="downloadPdfAiButton">Download .pdf</button>
+          </div>
+          <div id="aiDocStatusMessage" class="status-message"></div>
+        </div>
+      </section>
+
+      <!-- OCR Tab -->
+      <section class="tab-content" id="ocr">
+        <h2>OCR - Text Extraction</h2>
+        <p>Extract text from an image.</p>
+        <div class="card">
+            <label for="imageUploadOcr" class="file-input-label">Select Image for OCR</label>
+            <input type="file" id="imageUploadOcr" accept="image/*" hidden>
+            <div class="ocr-preview">
+                <p id="ocrImagePlaceholder">Image preview will appear here</p>
+                <img id="ocrImagePreview" style="display: none; max-width: 100%; border-radius: 8px;">
+            </div>
+            <button id="runOcrButton" class="primary-action">Run OCR</button>
+            <textarea id="ocrExtractedText" placeholder="Extracted text..."></textarea>
+            <button id="copyTextButton">Copy Text</button>
+            <div id="ocrStatusMessage" class="status-message"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>&copy; 2025 PaperPro AI. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <!-- PDF Generation Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
